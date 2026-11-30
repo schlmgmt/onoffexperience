@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #faf8f5;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f2efe9;
+    --text-primary: #111113;
+    --text-secondary: #5c5954;
+    --text-muted: #8a857d;
+    --border-hairline: #e6e2dc;
+    --accent-gold: #9a7b3e;
+    --accent-gold-soft: rgba(154, 123, 62, 0.12);
+  }
+
+  .dark {
+    --bg-canvas: #09090b;
+    --bg-surface: #121215;
+    --bg-subtle: #18181c;
+    --text-primary: #f6f4ef;
+    --text-secondary: #a8a49c;
+    --text-muted: #726f68;
+    --border-hairline: #232329;
+    --accent-gold: #d4b475;
+    --accent-gold-soft: rgba(212, 180, 117, 0.14);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 280ms ease, color 280ms ease;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.hairline-border {
+  border-color: var(--border-hairline);
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hairline) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--border-hairline);
+  border-radius: 9999px;
+}
+
+/* Editorial scroll reveal */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered hero entrance */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle camera shutter flash + image reveal when switching booths */
+@keyframes shutter-flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes booth-frame-in {
+  from {
+    opacity: 0.55;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-shutter-flash {
+  animation: shutter-flash 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-booth-frame {
+  animation: booth-frame-in 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth panel switch / accordion reveal */
+@keyframes panel-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-panel-fade {
+  animation: panel-fade 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle champagne sheen on primary buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 180, 117, 0.28),
+    transparent
+  );
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(110%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block,
+  .hero-stagger,
+  .animate-shutter-flash,
+  .animate-booth-frame,
+  .animate-panel-fade {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+
+  .btn-sheen::after {
+    display: none;
+  }
+}
