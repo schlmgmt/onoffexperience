@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: light;
     --bg-canvas: #faf8f5;
     --bg-surface: #ffffff;
     --bg-subtle: #f2efe9;
@@ -16,6 +17,7 @@
   }
 
   .dark {
+    color-scheme: dark;
     --bg-canvas: #09090b;
     --bg-surface: #121215;
     --bg-subtle: #18181c;
@@ -25,6 +27,18 @@
     --border-hairline: #232329;
     --accent-gold: #d4b475;
     --accent-gold-soft: rgba(212, 180, 117, 0.14);
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 150ms ease;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator:hover,
+  input[type='time']::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
   }
 
   html {
@@ -82,6 +96,15 @@
 .thin-scrollbar::-webkit-scrollbar-thumb {
   background-color: var(--border-hairline);
   border-radius: 9999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Editorial scroll reveal */

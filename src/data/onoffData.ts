@@ -10,7 +10,7 @@ export interface BoothExperience {
   specs: {
     footprint: string
     setupTime: string
-    throughput: string
+    durationAndCrew: string
     delivery: string
   }
   idealFor: string[]
@@ -28,32 +28,33 @@ export interface ProcessStep {
   detail: string
 }
 
-export interface CaseStudy {
+export interface ExperienceHighlight {
   id: string
-  eventType: string
-  city: string
+  eyebrow: string
+  badge: string
   title: string
+  subtitle: string
   image: string
   imageAlt: string
-  challenge: string
-  solution: string
-  metrics: { label: string; value: string }[]
-  testimonial: {
-    quote: string
-    author: string
-    role: string
-  }
+  description: string
+  highlights: string[]
+  metaNote: string
 }
 
-export interface PackageTier {
+export interface PhotoBoothPackage {
   id: string
   name: string
-  badge?: string
+  printsLabel: string
+  originalPrice: string
   price: string
+  badge?: string
   duration: string
-  summary: string
-  features: string[]
-  ctaLabel: string
+  assistants: string
+}
+
+export interface AddOnItem {
+  title: string
+  description: string
 }
 
 export interface FaqItem {
@@ -61,114 +62,128 @@ export interface FaqItem {
   answer: string
 }
 
-export const PAN_INDIA_CITIES = [
-  'Mumbai',
-  'Delhi NCR',
-  'Udaipur',
-  'Goa',
+export const BRAND_CONTACT = {
+  phoneRaw: '6378002084',
+  phoneDisplay: '+91 63780 02084',
+  whatsappUrl: 'https://wa.me/916378002084',
+  instagramHandle: '@onoff.experiences',
+  instagramUrl:
+    'https://www.instagram.com/onoff.experiences?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==',
+}
+
+export const OPERATING_CITIES = [
   'Jaipur',
-  'Bengaluru',
-  'Hyderabad',
+  'Delhi',
+  'Mumbai',
   'Kolkata',
-  'Jodhpur',
-  'Chandigarh',
+  'Hyderabad',
+  'Bangalore',
+]
+
+export const BRAND_PILLARS = [
+  'DSLR Quality',
+  'Instant Prints',
+  'Custom Designs',
+  'AirDrop, WhatsApp & QR',
+  'Fun for Everyone',
+  'Professional Assistance',
 ]
 
 export const BOOTH_EXPERIENCES: BoothExperience[] = [
   {
-    id: 'editorial-studio',
+    id: 'vintage-pedestal',
     index: '01',
-    name: 'The Editorial Studio',
-    category: 'Weddings & Black-Tie Galas',
-    tagline: 'Magazine-grade lighting with timeless monochrome or rich film-tone portraits.',
+    name: 'Vintage Photo Booth (Pedestal)',
+    category: 'DSLR + Ring Light · Instant Prints',
+    tagline: 'Timeless Moments. Instantly Yours.',
     description:
-      'An open-air architectural camera totem paired with parabolic studio strobes. Guests step into soft, sculptural light and walk away with crisp 4x6 archival prints and instant digital portraits.',
-    image: '/images/editorial-booth.jpg',
+      'A vintage-inspired wooden freestanding photo booth with a DSLR camera, halo ring light, and touch interface that brings charm, fun, and instant keepsakes to every celebration.',
+    image: '/images/vintage-pedestal-booth.jpg',
     imageAlt:
-      'Minimalist matte black and brushed brass open-air editorial photo booth at a luxury Indian wedding reception',
+      'Warm wooden Vintage Photo Booth pedestal with DSLR camera and illuminated ring light at a luxury celebration',
     specs: {
-      footprint: '8 ft × 8 ft',
-      setupTime: '60 mins',
-      throughput: '90+ portraits / hr',
-      delivery: 'Prints + WhatsApp QR',
+      footprint: '8 ft × 8 ft min.',
+      setupTime: '1 hr before start',
+      durationAndCrew: '4–5 hrs · 2 Assistants',
+      delivery: 'Prints + AirDrop / WA / QR',
     },
-    idealFor: ['Sangeet & Reception', 'Black-Tie Parties', 'VIP Lounge'],
+    idealFor: ['Weddings', 'Parties', 'Corporate Events', 'Birthdays & More'],
     outputs: {
-      printLabel: 'Fine-Art 4×6 Matte Print · Custom Foil Monogram',
-      qrLabel: 'Instant AirDrop & WhatsApp Gallery · < 8 sec',
-      overlayLabel: 'Clean Editorial Border · Date & Couple Crest',
+      printLabel: 'Instant Prints · 100, 200, 300, or Unlimited per package',
+      qrLabel: 'Instant Sharing via AirDrop, WhatsApp & QR Code',
+      overlayLabel: 'Custom Photo Templates, GIFs, Boomerangs & Theme Props',
     },
   },
   {
-    id: 'glambot-360',
+    id: 'vintage-tripod',
     index: '02',
-    name: '360° Cinema Glambot',
-    category: 'Cocktail Nights & Brand Launches',
-    tagline: 'High-frame-rate orbital slow-motion reels engineered for dramatic motion.',
+    name: 'Vintage Photo Booth (Tripod)',
+    category: 'Classic Tripod · Studio Flash',
+    tagline: 'Instant Prints. Timeless Memories.',
     description:
-      'A flush-profile matte obsidian platform ringed in warm champagne illumination. Captures 120fps slow-motion video with automated speed-ramps, custom audio tracks, and instant social-ready reels.',
-    image: '/images/glambot-360.jpg',
+      'A handcrafted wooden box DSLR photo booth mounted on a classic tripod with retro studio flash and matching printer stand—designed for heritage venues, rustic themes, and iconic portraits.',
+    image: '/images/vintage-tripod-booth.jpg',
     imageAlt:
-      'Luxury 360-degree rotating video photo booth platform with champagne gold rim lighting in an Indian banquet hall',
+      'Vintage wooden box DSLR photo booth on a tripod with studio flash and matching wooden printer console',
     specs: {
-      footprint: '10 ft × 10 ft',
-      setupTime: '75 mins',
-      throughput: '55+ reels / hr',
-      delivery: 'Branded 9:16 Reels',
+      footprint: '8 ft × 8 ft min.',
+      setupTime: '1 hr before start',
+      durationAndCrew: '4–5 hrs · 2 Assistants',
+      delivery: 'Prints + AirDrop / WA / QR',
     },
-    idealFor: ['Cocktail & After-Parties', 'Product Launches', 'Award Nights'],
+    idealFor: ['Heritage Weddings', 'Engagements', 'Private Parties', 'Anniversaries'],
     outputs: {
-      printLabel: 'Video-First Output + Optional Motion Still Frame',
-      qrLabel: 'Auto-Edited Vertical Reel via QR · < 15 sec',
-      overlayLabel: 'Animated Kinetic Logo + Custom Soundtrack',
+      printLabel: 'DSLR Quality Instant Prints · Custom Event Templates',
+      qrLabel: 'Instant Sharing via AirDrop, WhatsApp & QR Code',
+      overlayLabel: 'GIFs & Boomerangs · Custom Theme Props Included',
     },
   },
   {
-    id: 'palace-mirror',
+    id: 'ipad-booth',
     index: '03',
-    name: 'The Palace Mirror',
-    category: 'Heritage Venues & Mehendi',
-    tagline: 'A full-length brushed-brass interactive mirror that blends into palace architecture.',
+    name: 'iPad Photo Booth',
+    category: 'Sleek Modern · Touch Interface',
+    tagline: 'Timeless Moments. Instantly Yours.',
     description:
-      'Designed specifically for heritage courtyards and opulent mandaps. Disguised as a bespoke dressing mirror until guests tap the glass for guided poses, digital signatures, and instant keepsake strips.',
-    image: '/images/mirror-booth.jpg',
+      'A sleek and modern matte-white iPad photo booth with integrated ring lighting and an easy touch interface that captures HD photos, GIFs, and boomerangs for lasting memories.',
+    image: '/images/ipad-photo-booth.jpg',
     imageAlt:
-      'Full-length interactive mirror photo booth framed in brushed brass at a twilight Indian heritage palace courtyard',
+      'Sleek white minimalist iPad Photo Booth with LED ring light at an upscale wedding reception',
     specs: {
-      footprint: '6 ft × 6 ft',
-      setupTime: '45 mins',
-      throughput: '80+ sessions / hr',
-      delivery: '2×6 Strips & 4×6 Prints',
+      footprint: '8 ft × 8 ft min.',
+      setupTime: '1 hr before start',
+      durationAndCrew: '4–5 hrs · 2 Assistants',
+      delivery: 'Prints + AirDrop / WA / QR',
     },
-    idealFor: ['Destination Weddings', 'Mehendi & Haldi', 'Heritage Courtyards'],
+    idealFor: ['Weddings', 'Corporate Events', 'Brand Activations', 'Birthdays'],
     outputs: {
-      printLabel: 'Dual 2×6 Photo Strips · Guestbook Copy Included',
-      qrLabel: 'Signed Digital Keepsake + Live Microsite',
-      overlayLabel: 'Bespoke Wedding Crest & Hand-Drawn Signature',
+      printLabel: 'Instant Prints (100–Unlimited) + Optional Keepsake Add-Ons',
+      qrLabel: 'Instant Sharing via AirDrop, WhatsApp & QR Code',
+      overlayLabel: 'HD Photos, GIFs & Boomerangs · Custom Photo Templates',
     },
   },
   {
-    id: 'ai-brand-pod',
+    id: 'video-guest-book',
     index: '04',
-    name: 'AI Portrait Pod',
-    category: 'Corporate Activations & Expos',
-    tagline: 'Custom-trained generative themes, instant lead capture, and live mosaic walls.',
+    name: 'Video Guest Book',
+    category: 'Retro Red & Modern Black',
+    tagline: 'Record Memories. Relive Emotions.',
     description:
-      'A sleek frosted-glass and obsidian enclosure built for enterprise summits and luxury retail launches. Transforms guest portraits into bespoke brand worlds in seconds while capturing opt-in analytics.',
-    image: '/images/ai-portrait-pod.jpg',
+      'Let your guests leave more than just wishes—let them leave a memory. Capture heartfelt HD video messages on our Retro Red rotary phone or Modern Black touchscreen station.',
+    image: '/images/video-guest-book.jpg',
     imageAlt:
-      'Sleek matte obsidian and frosted glass AI portrait photo pod at a luxury Mumbai corporate gala',
+      'Retro Red vintage rotary phone and Modern Black touchscreen Video Guest Book stations side by side',
     specs: {
-      footprint: '5 ft × 5 ft',
-      setupTime: '40 mins',
-      throughput: '100+ guests / hr',
-      delivery: 'QR + Branded Microsite',
+      footprint: 'Tabletop / Compact',
+      setupTime: '1 hr before start',
+      durationAndCrew: 'HD Video · Touch Screen',
+      delivery: 'All Messages Saved & Delivered',
     },
-    idealFor: ['Corporate Galas', 'Luxury Retail', 'Conferences'],
+    idealFor: ['Weddings', 'Engagements', 'Birthdays', 'Anniversaries & Corporate'],
     outputs: {
-      printLabel: 'On-Site Die-Sub Print · Campaign Branded Sleeve',
-      qrLabel: 'CRM-Integrated QR Delivery + UTM Tracking',
-      overlayLabel: 'Custom AI Style Prompt + Co-Branded Frame',
+      printLabel: 'Two Styles: Retro Red (Rotary) & Modern Black (Touchscreen)',
+      qrLabel: 'Receive & Save All Guest Video Messages Forever',
+      overlayLabel: 'Easy-to-Use Touch Interface · HD Video Recording',
     },
   },
 ]
@@ -176,160 +191,242 @@ export const BOOTH_EXPERIENCES: BoothExperience[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    title: 'Curate & Match',
+    title: 'Choose Booth & Package',
     description:
-      'We recommend the exact booth architecture, lighting setup, and footprint suited to your venue layout and guest flow.',
-    detail: '20-min creative brief · Floorplan check',
+      'Pick from our Vintage Photo Booth (Pedestal or Tripod), iPad Photo Booth, or Video Guest Book, and select your print tier—confirmed with a 20% advance token.',
+    detail: '20% token payment · Balance before event start',
   },
   {
     number: '02',
-    title: 'Bespoke Styling',
+    title: 'Custom Templates & Props',
     description:
-      'Our studio designs custom print borders, animated reel overlays, and matching matte-brass or obsidian booth wraps.',
-    detail: 'Custom monograms · Brand asset alignment',
+      'We craft custom photo templates tailored to your event theme, branding, or preferences and curate fun props that match the mood of your celebration.',
+    detail: 'Custom print layouts · Theme-matched props',
   },
   {
     number: '03',
-    title: 'Pan-India Execution',
+    title: '1-Hr Setup & On-Site Crew',
     description:
-      'A uniformed on-site studio crew handles transport, redundant dual-printer hardware, lighting calibration, and cloud gallery delivery.',
-    detail: '18+ cities · Zero-stress white-glove crew',
+      'We set up 1 hour before your event in a minimum 8ft × 8ft space with a power socket—complete with 2 booth assistants, backup equipment, and power backup.',
+    detail: '4–5 hrs service · Power & gear backup included',
   },
 ]
 
-export const CASE_STUDIES: CaseStudy[] = [
+export const EXPERIENCE_HIGHLIGHTS: ExperienceHighlight[] = [
   {
-    id: 'udaipur-wedding',
-    eventType: 'Destination Wedding',
-    city: 'Udaipur, Rajasthan',
-    title: 'Three-Day Royal Courtyard Celebration',
-    image: '/images/mirror-booth.jpg',
-    imageAlt: 'Palace Mirror installation at an Udaipur heritage wedding',
-    challenge:
-      'Preserve the minimal heritage aesthetic of a lakeside palace courtyard while keeping 350+ international guests entertained across Sangeet and Reception.',
-    solution:
-      'Deployed The Palace Mirror in brushed brass for twilight cocktails and switched to The Editorial Studio with glam monochrome portraits for the black-tie reception.',
-    metrics: [
-      { label: 'Archival Prints', value: '1,420+' },
-      { label: 'Guest Share Rate', value: '98%' },
-      { label: 'Print Speed', value: '7 sec' },
+    id: 'vintage-collection',
+    eyebrow: 'Vintage Photo Booth · Pedestal & Tripod',
+    badge: 'DSLR Quality + Ring Light',
+    title: 'Instant Prints. Timeless Memories.',
+    subtitle: 'Handcrafted wood aesthetics paired with DSLR photography.',
+    image: '/images/vintage-tripod-booth.jpg',
+    imageAlt: 'Vintage Photo Booth wooden tripod edition with studio lighting and printer console',
+    description:
+      'Available in both our freestanding Ring-Light Pedestal and Classic Tripod Studio editions, the Vintage Photo Booth delivers crisp DSLR portraits, instant prints, GIFs, and boomerangs while blending effortlessly into weddings, heritage venues, and milestone parties.',
+    highlights: [
+      'DSLR camera + professional ring light / studio flash',
+      'Instant physical prints (100, 200, 300, or Unlimited)',
+      'Instant guest sharing via AirDrop, WhatsApp & QR Code',
+      '2 dedicated booth assistants + backup equipment & power backup',
     ],
-    testimonial: {
-      quote:
-        'Our planner insisted nothing could look bulky in the courtyard. OnOff’s brass mirror looked like a permanent palace piece—and every guest went home with framed portraits.',
-      author: 'Aarav & Rhea Singhania',
-      role: 'Wedding Hosts · Udaipur',
-    },
+    metaNote: 'Service Duration: 4–5 Hours · Setup 1 Hour Before Event · Min. 8ft × 8ft Space',
   },
   {
-    id: 'mumbai-corporate',
-    eventType: 'Corporate Brand Activation',
-    city: 'Mumbai, Maharashtra',
-    title: 'Luxury Flagship Launch & VIP Gala',
-    image: '/images/ai-portrait-pod.jpg',
-    imageAlt: 'AI Portrait Pod at a luxury corporate gala in Mumbai',
-    challenge:
-      'Generate high-volume social amplification and seamless digital asset delivery for 600+ press, creators, and executive guests in a single evening.',
-    solution:
-      'Paired our AI Portrait Pod with a 360° Glambot rig featuring custom campaign overlays, instant WhatsApp delivery, and zero-queue dual attendant flow.',
-    metrics: [
-      { label: 'Branded Reels', value: '840' },
-      { label: 'Avg. Queue Wait', value: '< 90s' },
-      { label: 'Organic Shares', value: '4.1×' },
+    id: 'ipad-and-addons',
+    eyebrow: 'iPad Photo Booth · Custom Keepsakes',
+    badge: 'Sleek Touch Interface',
+    title: 'Modern minimalism with bespoke souvenirs.',
+    subtitle: 'HD photos, GIFs, boomerangs, and keepsakes guests actually keep.',
+    image: '/images/ipad-photo-booth.jpg',
+    imageAlt: 'Modern white iPad Photo Booth with LED ring light at a wedding reception',
+    description:
+      'Built for contemporary weddings, corporate events, and brand activations, our white iPad Photo Booth pairs an intuitive touch screen with clean aesthetic lighting. Elevate your celebration further with custom keepsake add-ons.',
+    highlights: [
+      'High-quality HD photos, GIFs & boomerangs with custom templates',
+      'Instant digital delivery via AirDrop, WhatsApp & QR Code',
+      'Custom photo strip prints & fun event-themed props included',
+      'Optional Add-Ons: Custom photo strips, photo keychains & wooden/framed keepsakes',
     ],
-    testimonial: {
-      quote:
-        'From hardware finish to custom UI screens, OnOff understood luxury brand guidelines immediately. It was the single most photographed corner of the launch.',
-      author: 'Meera Kapoor',
-      role: 'Head of Brand Experiences · Mumbai',
-    },
+    metaNote: 'Packages from ₹24,990 · Transport & operator included in 6 core cities',
   },
   {
-    id: 'delhi-soiree',
-    eventType: 'Private Milestone Soirée',
-    city: 'New Delhi, NCR',
-    title: 'Black-Tie Jubilee & Studio Portrait Lounge',
-    image: '/images/editorial-booth.jpg',
-    imageAlt: 'Editorial photo booth setup at a black-tie evening party in New Delhi',
-    challenge:
-      'Replace traditional roaming event photography with an interactive, flattering studio experience guests genuinely wanted to line up for.',
-    solution:
-      'Built an architectural Venetian-plaster backdrop lit with parabolic softboxes, delivering instant silver-halide look prints and private digital galleries.',
-    metrics: [
-      { label: 'Studio Portraits', value: '680' },
-      { label: 'Uptime', value: '100%' },
-      { label: 'Crew Rating', value: '5.0 / 5' },
+    id: 'video-guest-book',
+    eyebrow: 'Video Guest Book · Two Styles. One Purpose.',
+    badge: 'All-In',
+    title: 'Record Memories. Relive Emotions.',
+    subtitle: 'Let your guests leave more than just wishes—let them leave a memory.',
+    image: '/images/video-guest-book.jpg',
+    imageAlt: 'Retro Red and Modern Black Video Guest Book stations on a reception console',
+    description:
+      'A unique interactive way to capture heartfelt HD video messages from friends, family, and colleagues. Choose the style that fits your venue decor and receive every recorded message to treasure forever.',
+    highlights: [
+      'Retro Red (Classic & Timeless): Vintage rotary phone design for retro & rustic setups',
+      'Modern Black (Sleek & Contemporary): Large touchscreen display for modern events',
+      'HD video recording with an effortless touch-screen interface',
+      'Receive & save all guest messages—ideal for weddings, engagements, birthdays & corporate',
     ],
-    testimonial: {
-      quote:
-        'Guests treated it like a mini Vogue shoot. The lighting made everyone look effortless, and the OnOff team blended seamlessly with our hospitality staff.',
-      author: 'Vikramaditya Mehta',
-      role: 'Private Host · New Delhi',
-    },
+    metaNote: 'Flat Price: ₹29,990 · Perfect for Weddings, Engagements, Anniversaries & Corporate Events',
   },
 ]
 
-export const PACKAGES: PackageTier[] = [
+export const PHOTO_BOOTH_PACKAGES: PhotoBoothPackage[] = [
   {
-    id: 'signature-evening',
-    name: 'Signature Celebration',
-    price: '₹45,000*',
-    duration: 'Up to 4 Hours · Single Event',
-    summary:
-      'Ideal for Sangeet nights, cocktail receptions, milestone birthdays, and intimate private parties.',
-    features: [
-      'Choice of Editorial Studio, Palace Mirror, or 360° Glambot',
-      'Unlimited 4×6 archival prints or slow-motion reels',
-      'Custom monogrammed print & QR overlay design',
-      'Instant WhatsApp, AirDrop & private cloud gallery',
-      '2 uniformed studio attendants + backup printer rig',
-    ],
-    ctaLabel: 'Request Signature Quote',
+    id: 'essential',
+    name: 'Essential',
+    printsLabel: '100 Instant Prints',
+    originalPrice: '₹26,990',
+    price: '₹24,990',
+    duration: '4–5 Hours Service',
+    assistants: '2 Booth Assistants',
   },
   {
-    id: 'luxury-weekend',
-    name: 'Luxury Weekend & Brand Suite',
-    badge: 'Most Requested',
-    price: '₹1,15,000*',
-    duration: 'Multi-Day Wedding or Full-Day Corporate Gala',
-    summary:
-      'Designed for destination weddings across multiple functions or high-volume corporate activations.',
-    features: [
-      'Dual booth pairing (e.g., Editorial Studio + 360° Glambot)',
-      'Custom architectural backdrop or vinyl brand wrap',
-      'AI thematic portrait filters & live social microsite',
-      'Physical leather-bound guestbook + duplicate prints',
-      'Pan-India logistics coordination & dedicated lead producer',
-    ],
-    ctaLabel: 'Book Multi-Event Consultation',
+    id: 'classic',
+    name: 'Classic',
+    printsLabel: '200 Instant Prints',
+    originalPrice: '₹31,990',
+    price: '₹29,990',
+    duration: '4–5 Hours Service',
+    assistants: '2 Booth Assistants',
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    printsLabel: '300 Instant Prints',
+    originalPrice: '₹37,990',
+    price: '₹34,990',
+    badge: 'Popular',
+    duration: '4–5 Hours Service',
+    assistants: '2 Booth Assistants',
+  },
+  {
+    id: 'unlimited',
+    name: 'Unlimited',
+    printsLabel: 'Unlimited Instant Prints',
+    originalPrice: '₹44,990',
+    price: '₹39,990',
+    badge: 'Best Value',
+    duration: '4–5 Hours Service',
+    assistants: '2 Booth Assistants',
+  },
+]
+
+export const PACKAGE_INCLUSIONS = [
+  'DSLR camera & professional ring light / studio lighting',
+  'iPad / touch screen interface for effortless guest flow',
+  'High-quality photos, GIFs & boomerangs',
+  'Instant prints as per your selected package',
+  'Instant sharing via AirDrop, WhatsApp & QR Code',
+  'Custom photo templates tailored to your event theme',
+  'Fun props as per event theme',
+  'Setup 1 hr prior, 2 booth assistants, backup equipment & power backup',
+]
+
+export const VIDEO_GUEST_BOOK_PACKAGE = {
+  name: 'Video Guest Book',
+  price: '₹29,990',
+  subtitle: 'Two Styles. One Purpose.',
+  styles: [
+    {
+      name: 'Retro Red',
+      label: 'Classic & Timeless',
+      points: [
+        'Vintage rotary phone design',
+        'Perfect for retro & rustic setups',
+        'Adds charm & nostalgia to your event',
+      ],
+    },
+    {
+      name: 'Modern Black',
+      label: 'Sleek & Contemporary',
+      points: [
+        'Large touchscreen display',
+        'Sleek, minimal & modern look',
+        'Perfect for contemporary events',
+      ],
+    },
+  ],
+  features: [
+    'HD Video Recording',
+    'Touch Screen & Easy-to-Use Interface',
+    'Receive & Save All Messages',
+    'Ideal for Weddings, Engagements, Birthdays, Corporate & Anniversaries',
+  ],
+}
+
+export const ADD_ONS: AddOnItem[] = [
+  {
+    title: 'Custom Photo Strips',
+    description: 'Classic multi-frame photo strips personalized with your monogram, date, or brand mark.',
+  },
+  {
+    title: 'Custom Photo Keychains',
+    description: 'Turn favorite guest captures into pocket-sized keepsake keychains on site.',
+  },
+  {
+    title: 'Framed & Wooden Keepsakes',
+    description: 'Bespoke wooden frames and souvenir sleeves crafted to make memories stay forever.',
   },
 ]
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Which cities across India does OnOff Experiences cover?',
+    question: 'Where do you operate?',
     answer:
-      'We operate Pan-India with core hubs in Mumbai, Delhi NCR, and Bengaluru, and regularly deploy full crews to Udaipur, Jaipur, Goa, Jodhpur, Hyderabad, Kolkata, and destination resorts nationwide.',
+      'We operate in Jaipur, Delhi, Mumbai, Kolkata, Hyderabad & Bangalore. Transportation and booth operator charges are included in these cities. For events outside these cities, transportation, travel and accommodation charges may apply.',
   },
   {
-    question: 'What venue space and power setup do you require?',
+    question: 'What is the service duration?',
     answer:
-      'Most installations fit cleanly within a 6×6 ft to 10×10 ft footprint and require a single dedicated 15A power outlet within 20 feet. Our team coordinates directly with your venue or wedding production house prior to load-in.',
+      'Our standard service duration is 4–5 hours. Need more time? Extra hours can be arranged on request (additional charges applicable).',
   },
   {
-    question: 'Can the photo prints, overlays, and booth exterior match our wedding or brand theme?',
+    question: 'How much time before the event do you set up?',
     answer:
-      'Yes. Every booking includes bespoke graphic design for print borders, digital frames, welcome touchscreens, and QR microsites—plus optional custom-wrapped panels or floral/architectural backdrop integration.',
+      'We will set up 1 hour before the event starts to ensure everything is perfect and ready.',
   },
   {
-    question: 'How fast do guests receive their prints and digital photos or reels?',
+    question: 'How do I book your photo booth?',
     answer:
-      'Physical dye-sublimation prints dry-cure in under 8 seconds, while digital portraits and 360° slow-motion reels are delivered instantly via QR code, AirDrop, or WhatsApp—even in low-connectivity venues using our local hotspot sync.',
+      'To confirm your booking, 20% token payment is required in advance. The remaining amount is to be paid before starting the event at the venue.',
   },
   {
-    question: 'How far in advance should we lock in dates?',
+    question: 'What is included in the package?',
     answer:
-      'Peak Indian wedding season dates (October–February) typically book 6–12 weeks ahead, while corporate activations can often be turned around in as little as 7–10 days depending on custom fabrication.',
+      'Every photo booth package includes a DSLR camera, ring light, iPad / touch screen, instant prints (as per package), custom photo templates, props as per event theme, 2 booth assistants, setup & on-site support.',
+  },
+  {
+    question: 'How do guests receive their photos?',
+    answer:
+      'Guests can instantly receive their photos via AirDrop, WhatsApp or by scanning a QR Code. Printed photos are provided instantly as per the selected package.',
+  },
+  {
+    question: 'What type of events do you cover?',
+    answer:
+      'We cover Weddings, Engagements, Birthdays, Corporate Events, Brand Activations, Anniversaries, Festivals, Private Parties & more.',
+  },
+  {
+    question: 'What if there is a technical issue?',
+    answer:
+      'Our team is always on-site to ensure smooth operations. In the rare case of any technical issue, we have backup equipment to ensure your event runs seamlessly.',
+  },
+  {
+    question: 'How much space do you require?',
+    answer: 'We require a minimum space of 8ft × 8ft with access to a power socket.',
+  },
+  {
+    question: 'Can we customize the photo templates?',
+    answer:
+      'Yes! We provide custom templates as per your event theme, branding or preferences.',
+  },
+  {
+    question: 'Do you provide props?',
+    answer:
+      'Yes, we provide fun props as per the event theme to make the experience more fun and memorable.',
+  },
+  {
+    question: 'Is power backup available?',
+    answer:
+      'Yes, our setup includes power backup to ensure uninterrupted service throughout your event.',
   },
 ]
 

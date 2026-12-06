@@ -1,5 +1,5 @@
 import { MapPin } from 'lucide-react'
-import { PAN_INDIA_CITIES, PROCESS_STEPS } from '../data/onoffData'
+import { BRAND_PILLARS, OPERATING_CITIES, PROCESS_STEPS } from '../data/onoffData'
 import { Reveal } from './Reveal'
 
 export function ProcessSection() {
@@ -20,80 +20,94 @@ export function ProcessSection() {
                 className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
                 style={{ color: 'var(--accent-gold)' }}
               >
-                How We Work
+                Bringing People Together
               </span>
               <h2 className="font-display mt-2 text-3xl font-medium tracking-tight sm:text-4xl">
-                White-glove execution from brief to final print.
+                Seamless setup, on-site crew, unforgettable keepsakes.
               </h2>
             </div>
             <p className="max-w-sm text-sm" style={{ color: 'var(--text-secondary)' }}>
-              Engineered to blend seamlessly with heritage palaces, luxury ballrooms, and brand
-              environments.
+              Built for weddings, engagements, birthdays, corporate events, brand activations,
+              anniversaries, festivals &amp; private parties.
             </p>
           </div>
         </Reveal>
 
-        {/* 3-Step Narrative Process */}
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        {/* 6 Brochure Value Pillars */}
+        <Reveal delayMs={60}>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {BRAND_PILLARS.map((pillar) => (
+              <span
+                key={pillar}
+                className="surface-card font-mono-tech rounded-full px-3.5 py-1.5 text-[11px] tracking-wide"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                {pillar}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* 3-Step Process */}
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {PROCESS_STEPS.map((step, index) => (
             <Reveal key={step.number} delayMs={index * 110} className="h-full">
-              <div
-                className="surface-card flex h-full flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              >
-              <div>
-                <div className="flex items-center justify-between">
-                  <span
-                    className="font-mono-tech text-xs font-medium"
-                    style={{ color: 'var(--accent-gold)' }}
+              <div className="surface-card flex h-full flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span
+                      className="font-mono-tech text-xs font-medium"
+                      style={{ color: 'var(--accent-gold)' }}
+                    >
+                      {step.number}
+                    </span>
+                    <span
+                      className="ml-4 h-px flex-1"
+                      style={{ backgroundColor: 'var(--border-hairline)' }}
+                    />
+                  </div>
+                  <h3 className="font-display mt-5 text-2xl font-medium">{step.title}</h3>
+                  <p
+                    className="mt-2.5 text-sm leading-relaxed"
+                    style={{ color: 'var(--text-secondary)' }}
                   >
-                    {step.number}
-                  </span>
-                  <span
-                    className="h-px flex-1 ml-4"
-                    style={{ backgroundColor: 'var(--border-hairline)' }}
-                  />
+                    {step.description}
+                  </p>
                 </div>
-                <h3 className="font-display mt-5 text-2xl font-medium">{step.title}</h3>
-                <p
-                  className="mt-2.5 text-sm leading-relaxed"
-                  style={{ color: 'var(--text-secondary)' }}
+                <div
+                  className="font-mono-tech mt-6 border-t pt-4 text-[11px]"
+                  style={{
+                    borderColor: 'var(--border-hairline)',
+                    color: 'var(--text-muted)',
+                  }}
                 >
-                  {step.description}
-                </p>
-              </div>
-              <div
-                className="font-mono-tech mt-6 border-t pt-4 text-[11px]"
-                style={{
-                  borderColor: 'var(--border-hairline)',
-                  color: 'var(--text-muted)',
-                }}
-              >
-                {step.detail}
-              </div>
+                  {step.detail}
+                </div>
               </div>
             </Reveal>
           ))}
         </div>
 
-        {/* Pan-India Presence Strip */}
+        {/* Operating Cities Strip */}
         <Reveal delayMs={180}>
-          <div
-            className="surface-card mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4"
-          >
+          <div className="surface-card mt-8 flex flex-col justify-between gap-4 rounded-2xl px-5 py-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2 text-xs font-semibold">
-              <MapPin className="h-4 w-4" style={{ color: 'var(--accent-gold)' }} />
-              <span>Pan-India Deployment</span>
+              <MapPin className="h-4 w-4 shrink-0" style={{ color: 'var(--accent-gold)' }} />
+              <span>Included Cities (Transport &amp; Operator Included)</span>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-              {PAN_INDIA_CITIES.map((city) => (
+              {OPERATING_CITIES.map((city) => (
                 <span
                   key={city}
-                  className="text-xs"
-                  style={{ color: 'var(--text-secondary)' }}
+                  className="text-xs font-medium"
+                  style={{ color: 'var(--text-primary)' }}
                 >
                   {city}
                 </span>
               ))}
+              <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                · Other cities on request (travel &amp; stay applicable)
+              </span>
             </div>
           </div>
         </Reveal>

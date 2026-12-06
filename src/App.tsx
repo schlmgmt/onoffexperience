@@ -8,9 +8,11 @@ import { Header } from './components/Header'
 import { HeroShowcase } from './components/HeroShowcase'
 import { PackagesSection } from './components/PackagesSection'
 import { ProcessSection } from './components/ProcessSection'
-import { BOOTH_EXPERIENCES } from './data/onoffData'
+import { BOOTH_EXPERIENCES, PHOTO_BOOTH_PACKAGES } from './data/onoffData'
 
 type Theme = 'light' | 'dark'
+
+const DEFAULT_PACKAGE = `${PHOTO_BOOTH_PACKAGES[1].name} — ${PHOTO_BOOTH_PACKAGES[1].printsLabel} (${PHOTO_BOOTH_PACKAGES[1].price})`
 
 function getInitialTheme(): Theme {
   if (typeof document !== 'undefined') {
@@ -25,7 +27,7 @@ export function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const [conversionTab, setConversionTab] = useState<ConversionTab>('quote')
   const [boothChoice, setBoothChoice] = useState<string>(BOOTH_EXPERIENCES[0].name)
-  const [packageChoice, setPackageChoice] = useState<string>('Signature Celebration')
+  const [packageChoice, setPackageChoice] = useState<string>(DEFAULT_PACKAGE)
   const [quoteSubmitted, setQuoteSubmitted] = useState<boolean>(false)
 
   useEffect(() => {
@@ -50,13 +52,21 @@ export function App() {
   function handleRequestQuote(boothName?: string) {
     if (boothName) {
       setBoothChoice(boothName)
+      if (boothName === 'Video Guest Book') {
+        setPackageChoice('Video Guest Book — ₹29,990')
+      } else if (packageChoice === 'Video Guest Book — ₹29,990') {
+        setPackageChoice(DEFAULT_PACKAGE)
+      }
       setQuoteSubmitted(false)
     }
     scrollToContact('quote')
   }
 
-  function handleSelectPackage(packageName: string) {
+  function handleSelectPackage(packageName: string, boothName?: string) {
     setPackageChoice(packageName)
+    if (boothName) {
+      setBoothChoice(boothName)
+    }
     setQuoteSubmitted(false)
     scrollToContact('quote')
   }

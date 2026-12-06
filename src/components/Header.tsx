@@ -9,8 +9,8 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { label: 'Booths', href: '#showcase' },
-  { label: 'Process', href: '#process' },
-  { label: 'Case Studies', href: '#results' },
+  { label: 'How It Works', href: '#process' },
+  { label: 'Experiences', href: '#experiences' },
   { label: 'Packages', href: '#packages' },
   { label: 'FAQ', href: '#faq' },
 ]
@@ -46,35 +46,47 @@ export function Header({ theme, onToggleTheme, onBookCall }: HeaderProps) {
         borderColor: 'var(--border-hairline)',
       }}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
         {/* Brand Wordmark */}
-        <a href="#" className="group flex items-center gap-2.5 focus:outline-none">
-          <span
-            className="flex h-7 w-12 items-center rounded-full border p-1 transition-all duration-300"
-            style={{
-              borderColor: 'var(--border-hairline)',
-              backgroundColor: 'var(--bg-subtle)',
-            }}
-            aria-hidden="true"
-          >
+        <a href="#" className="group flex flex-col focus:outline-none">
+          <div className="flex items-center gap-2.5">
             <span
-              className={`h-4 w-4 rounded-full transition-transform duration-300 ${
-                theme === 'dark' ? 'translate-x-5' : 'translate-x-0'
-              }`}
-              style={{ backgroundColor: 'var(--accent-gold)' }}
-            />
-          </span>
-          <div className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-[0.22em] uppercase">
-              ONOFF
-            </span>
-            <span
-              className="font-mono-tech text-[9px] tracking-[0.26em] uppercase"
-              style={{ color: 'var(--text-secondary)' }}
+              className="flex h-7 w-12 items-center rounded-full border p-1 transition-all duration-300"
+              style={{
+                borderColor: 'var(--border-hairline)',
+                backgroundColor: 'var(--bg-subtle)',
+              }}
+              aria-hidden="true"
             >
-              Experiences
+              <span
+                className={`h-4 w-4 rounded-full transition-transform duration-300 ${
+                  theme === 'dark' ? 'translate-x-5' : 'translate-x-0'
+                }`}
+                style={{ backgroundColor: 'var(--accent-gold)' }}
+              />
             </span>
+            <div className="flex flex-col leading-none">
+              <span className="text-sm font-semibold tracking-[0.22em] uppercase">
+                ONOFF
+              </span>
+              <span
+                className="font-mono-tech text-[9px] tracking-[0.26em] uppercase"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Experiences
+              </span>
+            </div>
           </div>
+          <span
+            className="mt-1 text-[10px] leading-none tracking-[0.04em] whitespace-nowrap sm:text-[11px]"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            <span className="font-display italic">Off Work.</span>{' '}
+            <span className="font-semibold tracking-[0.06em]" style={{ color: 'var(--accent-gold)' }}>
+              ON PARTY.
+            </span>{' '}
+            <span className="font-display italic">On Experiences.</span>
+          </span>
         </a>
 
         {/* Desktop Nav */}

@@ -1,9 +1,11 @@
-import { Calendar, CheckCircle2, Copy, FileText, Send } from 'lucide-react'
+import { Calendar, CheckCircle2, Copy, FileText, MessageCircle, Phone, Send } from 'lucide-react'
 import { useMemo, useRef, useState, type FormEvent } from 'react'
 import {
   BOOTH_EXPERIENCES,
+  BRAND_CONTACT,
   CALL_TIMES,
-  PAN_INDIA_CITIES,
+  OPERATING_CITIES,
+  PHOTO_BOOTH_PACKAGES,
   formatCallDateLabel,
   formatTime24ToIst,
   getIstNow,
@@ -26,7 +28,7 @@ interface ConversionBoxProps {
   onQuoteSubmittedChange: (submitted: boolean) => void
 }
 
-const EVENT_TYPES = ['Wedding', 'Private Party', 'Corporate Event']
+const EVENT_TYPES = ['Wedding', 'Engagement / Birthday', 'Corporate Event', 'Private Party']
 
 export function ConversionBox({
   activeTab,
@@ -43,7 +45,7 @@ export function ConversionBox({
 
   // Quote fields
   const [eventType, setEventType] = useState('Wedding')
-  const [city, setCity] = useState('Mumbai')
+  const [city, setCity] = useState(OPERATING_CITIES[0])
   const [eventDate, setEventDate] = useState('')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
@@ -89,14 +91,43 @@ export function ConversionBox({
     setCallTime(formatTime24ToIst(hhmm))
   }
 
+  const formattedCallDate = formatCallDateLabel(callDate)
+
+  const quoteSummaryText = [
+    '*OnOff Experiences — Quote Request*',
+    `• Name: ${name}`,
+    `• Phone: ${phone}`,
+    ...(email ? [`• Email: ${email}`] : []),
+    `• Event Type: ${eventType}`,
+    `• City: ${city}`,
+    `• Event Date: ${eventDate || 'TBD'}`,
+    `• Booth: ${boothChoice}`,
+    `• Package: ${packageChoice}`,
+    ...(notes ? [`• Notes: ${notes}`] : []),
+  ].join('\n')
+
+  const callSummaryText = [
+    '*OnOff Experiences — Discovery Call Request*',
+    `• Name: ${callName}`,
+    `• Phone: ${callPhone}`,
+    `• Preferred Slot: ${formattedCallDate} at ${callTime}`,
+  ].join('\n')
+
+  function openWhatsAppWithText(text: string) {
+    const url = `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(text)}`
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
   function handleQuoteSubmit(e: FormEvent) {
     e.preventDefault()
     onQuoteSubmittedChange(true)
+    openWhatsAppWithText(quoteSummaryText)
   }
 
   function handleCallSubmit(e: FormEvent) {
     e.preventDefault()
     setCallBooked(true)
+    openWhatsAppWithText(callSummaryText)
   }
 
   async function copySummary(text: string) {
@@ -109,32 +140,44 @@ export function ConversionBox({
     }
   }
 
-  const formattedCallDate = formatCallDateLabel(callDate)
-
-  const quoteSummaryText = `OnOff Experiences Inquiry | Name: ${name} | Phone: ${phone} | Event: ${eventType} | City: ${city} | Date: ${
-    eventDate || 'TBD'
-  } | Booth: ${boothChoice} | Package: ${packageChoice}${notes ? ` | Notes: ${notes}` : ''}`
-
-  const callSummaryText = `OnOff Experiences Discovery Call | Name: ${callName} | Phone: ${callPhone} | Slot: ${formattedCallDate} at ${callTime}`
-
   return (
     <section id="contact" className="pb-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mb-10 text-center">
-            <span
+              <span
               className="font-mono-tech text-[11px] tracking-[0.22em] uppercase"
               style={{ color: 'var(--accent-gold)' }}
             >
-              Ready To Start?
+              Book Now · {BRAND_CONTACT.phoneDisplay}
             </span>
             <h2 className="font-display mt-2 text-3xl font-medium tracking-tight sm:text-5xl">
-              Reserve your dates across India.
+              Let&apos;s make your event unforgettable.
             </h2>
             <p className="mt-3 text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-              Send your event details for a tailored quote, or lock in a 20-minute call with our
-              creative producer.
+              Send your event details for a tailored quote, or lock in a 20-minute call. A 20%
+              token payment confirms your booking.
             </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
+              <a
+                href={`tel:+91${BRAND_CONTACT.phoneRaw}`}
+                className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-medium transition-opacity hover:opacity-80"
+                style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}
+              >
+                <Phone className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
+                Call {BRAND_CONTACT.phoneDisplay}
+              </a>
+              <a
+                href={BRAND_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-medium transition-opacity hover:opacity-80"
+                style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-surface)' }}
+              >
+                <MessageCircle className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
+                WhatsApp Us
+              </a>
+            </div>
           </div>
         </Reveal>
 
@@ -208,21 +251,31 @@ export function ConversionBox({
                   </p>
 
                   <div
-                    className="surface-subtle mx-auto mt-6 max-w-xl rounded-xl p-4 text-left text-xs leading-relaxed"
+                    className="surface-subtle mx-auto mt-6 max-w-xl rounded-xl p-4 text-left text-xs leading-relaxed whitespace-pre-line"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     {quoteSummaryText}
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => copySummary(quoteSummaryText)}
+                    <a
+                      href={`${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(quoteSummaryText)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-semibold"
                       style={{
                         backgroundColor: 'var(--text-primary)',
                         color: 'var(--bg-canvas)',
                       }}
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      Send on WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copySummary(quoteSummaryText)}
+                      className="inline-flex h-10 items-center gap-2 rounded-full border px-5 text-xs font-medium"
+                      style={{ borderColor: 'var(--border-hairline)' }}
                     >
                       <Copy className="h-3.5 w-3.5" />
                       {copied ? 'Copied Brief' : 'Copy Quote Brief'}
@@ -295,7 +348,15 @@ export function ConversionBox({
                             {b.name}
                           </option>
                         ))}
-                        <option value="Multiple Booths">Multiple Booths / Full Suite</option>
+                        <option value="Video Guest Book — Retro Red">
+                          Video Guest Book — Retro Red
+                        </option>
+                        <option value="Video Guest Book — Modern Black">
+                          Video Guest Book — Modern Black
+                        </option>
+                        <option value="Combo: Photo Booth + Video Guest Book">
+                          Combo: Photo Booth + Video Guest Book
+                        </option>
                       </select>
                     </div>
 
@@ -317,12 +378,19 @@ export function ConversionBox({
                           color: 'var(--text-primary)',
                         }}
                       >
-                        <option value="Signature Celebration">Signature Celebration</option>
-                        <option value="Luxury Weekend & Brand Suite">
-                          Luxury Weekend &amp; Brand Suite
+                        {PHOTO_BOOTH_PACKAGES.map((pkg) => {
+                          const label = `${pkg.name} — ${pkg.printsLabel} (${pkg.price})`
+                          return (
+                            <option key={pkg.id} value={label}>
+                              {label}
+                            </option>
+                          )
+                        })}
+                        <option value="Video Guest Book — ₹29,990">
+                          Video Guest Book — ₹29,990
                         </option>
-                        <option value="Custom Multi-City / Bespoke Fabrication">
-                          Custom Multi-City / Bespoke Fabrication
+                        <option value="Custom / Combo Package">
+                          Custom / Combo Package (with Add-Ons)
                         </option>
                       </select>
                     </div>
@@ -335,7 +403,7 @@ export function ConversionBox({
                         htmlFor="city-select"
                         className="font-mono-tech block text-[11px] tracking-wider uppercase"
                       >
-                        Event City (Pan-India)
+                        Event City
                       </label>
                       <select
                         id="city-select"
@@ -348,12 +416,14 @@ export function ConversionBox({
                           color: 'var(--text-primary)',
                         }}
                       >
-                        {PAN_INDIA_CITIES.map((c) => (
+                        {OPERATING_CITIES.map((c) => (
                           <option key={c} value={c}>
-                            {c}
+                            {c} (Transport &amp; Operator Included)
                           </option>
                         ))}
-                        <option value="Other Indian City">Other Indian City / Destination</option>
+                        <option value="Other Indian City">
+                          Other City (Travel &amp; Stay Applicable)
+                        </option>
                       </select>
                     </div>
 
@@ -480,7 +550,7 @@ export function ConversionBox({
                     }}
                   >
                     <Send className="h-4 w-4" />
-                    Request Custom Quote
+                    Send Quote via WhatsApp
                   </button>
                 </form>
               )
@@ -504,14 +574,24 @@ export function ConversionBox({
                   .
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => copySummary(callSummaryText)}
+                  <a
+                    href={`${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(callSummaryText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-semibold"
                     style={{
                       backgroundColor: 'var(--text-primary)',
                       color: 'var(--bg-canvas)',
                     }}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" />
+                    Send on WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => copySummary(callSummaryText)}
+                    className="inline-flex h-10 items-center gap-2 rounded-full border px-5 text-xs font-medium"
+                    style={{ borderColor: 'var(--border-hairline)' }}
                   >
                     <Copy className="h-3.5 w-3.5" />
                     {copied ? 'Copied Details' : 'Copy Call Request'}
@@ -719,7 +799,7 @@ export function ConversionBox({
                   }}
                 >
                   <Calendar className="h-4 w-4" />
-                  Confirm 20-Min Discovery Call
+                  Confirm &amp; Send Call Request on WhatsApp
                 </button>
               </form>
             )}

@@ -1,5 +1,5 @@
-const INSTAGRAM_URL =
-  'https://www.instagram.com/onoff.experiences?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw=='
+import { Phone } from 'lucide-react'
+import { BRAND_CONTACT } from '../data/onoffData'
 
 export function Footer() {
   return (
@@ -8,17 +8,25 @@ export function Footer() {
       style={{ borderColor: 'var(--border-hairline)' }}
     >
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-xs sm:flex-row sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <span className="font-semibold tracking-[0.2em] uppercase">ONOFF EXPERIENCES</span>
           <span style={{ color: 'var(--text-muted)' }}>·</span>
           <span style={{ color: 'var(--text-secondary)' }}>
-            Pan-India Luxury Photo Booths
+            Off Work. ON PARTY. On Experiences.
           </span>
         </div>
 
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center justify-center gap-5">
           <a
-            href={INSTAGRAM_URL}
+            href={`tel:+91${BRAND_CONTACT.phoneRaw}`}
+            className="inline-flex items-center gap-1.5 font-medium transition-opacity hover:opacity-75"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            <Phone className="h-3.5 w-3.5" style={{ color: 'var(--accent-gold)' }} />
+            {BRAND_CONTACT.phoneDisplay}
+          </a>
+          <a
+            href={BRAND_CONTACT.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-medium transition-opacity hover:opacity-75"
@@ -39,7 +47,7 @@ export function Footer() {
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
             </svg>
-            @onoff.experiences
+            {BRAND_CONTACT.instagramHandle}
           </a>
           <span style={{ color: 'var(--text-muted)' }}>© 2026 OnOff Experiences</span>
         </div>
