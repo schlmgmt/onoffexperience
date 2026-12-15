@@ -74,10 +74,6 @@ export const BRAND_CONTACT = {
 export const OPERATING_CITIES = [
   'Jaipur',
   'Delhi',
-  'Mumbai',
-  'Kolkata',
-  'Hyderabad',
-  'Bangalore',
 ]
 
 export const BRAND_PILLARS = [
@@ -372,7 +368,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Where do you operate?',
     answer:
-      'We operate in Jaipur, Delhi, Mumbai, Kolkata, Hyderabad & Bangalore. Transportation and booth operator charges are included in these cities. For events outside these cities, transportation, travel and accommodation charges may apply.',
+      'We operate in Jaipur & Delhi. Transportation and booth operator charges are included in these cities. For events outside these cities, transportation, travel and accommodation charges may apply.',
   },
   {
     question: 'What is the service duration?',
