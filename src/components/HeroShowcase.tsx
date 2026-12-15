@@ -163,7 +163,7 @@ export function HeroShowcase({
                 color: 'var(--bg-canvas)',
               }}
             >
-              Book a Free 20-Min Call
+              Book a Free Call
               <ArrowRight className="h-4 w-4" />
             </button>
             <button
