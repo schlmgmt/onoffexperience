@@ -6,6 +6,7 @@ import { HeroCelebration } from './HeroCelebration'
 interface HeroShowcaseProps {
   onRequestQuote: (boothName?: string) => void
   onBookCall: () => void
+  revealed?: boolean
 }
 
 function getCircularOffset(index: number, activeIndex: number, total: number): number {
@@ -16,7 +17,11 @@ function getCircularOffset(index: number, activeIndex: number, total: number): n
   return diff
 }
 
-export function HeroShowcase({ onRequestQuote, onBookCall }: HeroShowcaseProps) {
+export function HeroShowcase({
+  onRequestQuote,
+  onBookCall,
+  revealed = true,
+}: HeroShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0)
   const [dragOffsetX, setDragOffsetX] = useState<number>(0)
   const [isDragging, setIsDragging] = useState<boolean>(false)
@@ -106,7 +111,7 @@ export function HeroShowcase({ onRequestQuote, onBookCall }: HeroShowcaseProps) 
 
   return (
     <section id="showcase" className="relative overflow-hidden pt-14 pb-20 sm:pt-20 sm:pb-24">
-      <HeroCelebration />
+      <HeroCelebration revealed={revealed} />
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Statement Hero */}
         <div className="mx-auto max-w-3xl text-center">

@@ -1,5 +1,6 @@
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { BrandLogo } from './BrandLogo'
 
 interface HeaderProps {
   theme: 'light' | 'dark'
@@ -47,46 +48,13 @@ export function Header({ theme, onToggleTheme, onBookCall }: HeaderProps) {
       }}
     >
       <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-        {/* Brand Wordmark */}
-        <a href="#" className="group flex flex-col focus:outline-none">
-          <div className="flex items-center gap-2.5">
-            <span
-              className="flex h-7 w-12 items-center rounded-full border p-1 transition-all duration-300"
-              style={{
-                borderColor: 'var(--border-hairline)',
-                backgroundColor: 'var(--bg-subtle)',
-              }}
-              aria-hidden="true"
-            >
-              <span
-                className={`h-4 w-4 rounded-full transition-transform duration-300 ${
-                  theme === 'dark' ? 'translate-x-5' : 'translate-x-0'
-                }`}
-                style={{ backgroundColor: 'var(--accent-gold)' }}
-              />
-            </span>
-            <div className="flex flex-col leading-none">
-              <span className="text-sm font-semibold tracking-[0.22em] uppercase">
-                ONOFF
-              </span>
-              <span
-                className="font-mono-tech text-[9px] tracking-[0.26em] uppercase"
-                style={{ color: 'var(--text-secondary)' }}
-              >
-                Experiences
-              </span>
-            </div>
-          </div>
-          <span
-            className="mt-1 text-[10px] leading-none tracking-[0.04em] whitespace-nowrap sm:text-[11px]"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            <span className="font-display italic">Off Work.</span>{' '}
-            <span className="font-semibold tracking-[0.06em]" style={{ color: 'var(--accent-gold)' }}>
-              ON PARTY.
-            </span>{' '}
-            <span className="font-display italic">On Experiences.</span>
-          </span>
+        {/* Brand Logo */}
+        <a
+          href="#"
+          aria-label="OnOff Experiences — Turn Moments On"
+          className="group flex items-center transition-opacity duration-300 hover:opacity-80 focus:outline-none"
+        >
+          <BrandLogo variant="horizontal" size="md" />
         </a>
 
         {/* Desktop Nav */}

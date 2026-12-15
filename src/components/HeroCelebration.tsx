@@ -83,11 +83,12 @@ function PartyPopperSvg({
   )
 }
 
-export function HeroCelebration() {
+export function HeroCelebration({ revealed = true }: { revealed?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const particlesRef = useRef<ConfettiParticle[]>([])
   const ambientRef = useRef<AmbientSparkle[]>([])
   const rafRef = useRef<number | null>(null)
+  const hasInitialBurstRef = useRef(false)
   const [popping, setPopping] = useState(false)
   const [reducedMotion] = useState(() =>
     typeof window !== 'undefined'
@@ -173,10 +174,6 @@ export function HeroCelebration() {
     syncSize()
     window.addEventListener('resize', syncSize)
 
-    const initialTimer = window.setTimeout(() => {
-      spawnBurst()
-    }, 260)
-
     function tick() {
       if (!canvas || !ctx) return
       const w = canvas.clientWidth
@@ -252,13 +249,21 @@ export function HeroCelebration() {
     rafRef.current = window.requestAnimationFrame(tick)
 
     return () => {
-      window.clearTimeout(initialTimer)
       window.removeEventListener('resize', syncSize)
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current)
       }
     }
-  }, [reducedMotion, spawnBurst])
+  }, [reducedMotion])
+
+  useEffect(() => {
+    if (reducedMotion || !revealed || hasInitialBurstRef.current) return
+    hasInitialBurstRef.current = true
+    const timer = window.setTimeout(() => {
+      spawnBurst()
+    }, 220)
+    return () => window.clearTimeout(timer)
+  }, [revealed, reducedMotion, spawnBurst])
 
   return (
     <>

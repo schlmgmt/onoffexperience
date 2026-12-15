@@ -1,5 +1,6 @@
 import { Phone } from 'lucide-react'
 import { BRAND_CONTACT } from '../data/onoffData'
+import { BrandLogo } from './BrandLogo'
 
 export function Footer() {
   return (
@@ -8,8 +9,8 @@ export function Footer() {
       style={{ borderColor: 'var(--border-hairline)' }}
     >
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-4 text-xs sm:flex-row sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-          <span className="font-semibold tracking-[0.2em] uppercase">ONOFF EXPERIENCES</span>
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <BrandLogo variant="horizontal" size="sm" />
           <span style={{ color: 'var(--text-muted)' }}>·</span>
           <span style={{ color: 'var(--text-secondary)' }}>
             Off Work. ON PARTY. On Experiences.
